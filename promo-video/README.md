@@ -9,6 +9,7 @@ npm run render   # writes out/promo.mp4
 npm run audio    # rebuild public/*.wav and grain.png (needs Python + numpy)
 ```
 
+- Two compositions: `Promo` (16:9, emerald and gold) and `NeonVertical` (9:16, neon violet and blue, `src/NeonPromo.tsx`; `npm run render:neon`).
 - `src/scenes.tsx`: the seven scenes. `src/Promo.tsx`: order, transitions, audio.
 - Voiceover: save a recording as `public/voiceover.mp3`, set `voiceover: true` in `src/Root.tsx`, render. Music and effects are lowered automatically.
 

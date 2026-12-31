@@ -1,5 +1,5 @@
 import {Audio} from '@remotion/media';
-import {AbsoluteFill, staticFile} from 'remotion';
+import {AbsoluteFill, staticFile, useVideoConfig} from 'remotion';
 import {p, Shot, useT, whip} from './lib';
 import {SceneCards, SceneCurve, SceneDesk, SceneEnd, SceneGrowth, ScenePhone, SceneReticle, WhipLine} from './scenes';
 import {Titles} from './Titles';
@@ -8,24 +8,25 @@ import {Background, Brackets, Dust, Finish} from './Stage';
 const DIRECTIONAL = 'directional-blur';
 
 /** Moves its children by whole screens; blurs along the direction of travel. */
-const Slide: React.FC<{x?: (t: number) => number; y?: (t: number) => number; children: React.ReactNode}> = ({x = () => 0, y = () => 0, children}) => {
+export const Slide: React.FC<{x?: (t: number) => number; y?: (t: number) => number; children: React.ReactNode}> = ({x = () => 0, y = () => 0, children}) => {
   const t = useT();
+  const {width, height} = useVideoConfig();
   const e = 1 / 120;
-  const bx = Math.min(70, Math.abs(x(t + e) - x(t - e)) * 1920 * 0.22);
-  const by = Math.min(40, Math.abs(y(t + e) - y(t - e)) * 1080 * 0.22);
+  const bx = Math.min(70, Math.abs(x(t + e) - x(t - e)) * width * 0.22);
+  const by = Math.min(40, Math.abs(y(t + e) - y(t - e)) * height * 0.22);
   const id = `${DIRECTIONAL}-${bx.toFixed(1)}-${by.toFixed(1)}`.replace(/\./g, '_');
   const on = bx > 1 || by > 1;
   return (
     <>
       {on && <svg width={0} height={0} style={{position: 'absolute'}}><filter id={id} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation={`${bx} ${by}`} /></filter></svg>}
-      <AbsoluteFill style={{translate: `${x(t) * 1920}px ${y(t) * 1080}px`, filter: on ? `url(#${id})` : undefined}}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{translate: `${x(t) * width}px ${y(t) * height}px`, filter: on ? `url(#${id})` : undefined}}>{children}</AbsoluteFill>
     </>
   );
 };
 
-const pan = (t: number) => p(t, 5.72, 6.22, whip);
-const slide = (t: number) => p(t, 8.78, 9.2, whip);
-const glide = (t: number) => p(t, 14.72, 15.25, whip);
+export const pan = (t: number) => p(t, 5.72, 6.22, whip);
+export const slide = (t: number) => p(t, 8.78, 9.2, whip);
+export const glide = (t: number) => p(t, 14.72, 15.25, whip);
 
 const Voice: React.FC = () => <Audio src={staticFile('voiceover.mp3')} />;
 

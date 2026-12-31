@@ -17,8 +17,8 @@ for (const [subset, unicodeRange] of Object.entries(RANGES)) {
 type Line = {text: string; at: number; size: number; gold?: boolean; weight?: number};
 
 /** Lines of Arabic that rise in word by word. Words are never split: letters must stay joined. */
-const Title: React.FC<{lines: Line[]; x: number; y: number; end: number; align?: 'center' | 'right'; gap?: number}> = ({
-  lines, x, y, end, align = 'center', gap = 1.35,
+export const Title: React.FC<{lines: Line[]; x: number; y: number; end: number; align?: 'center' | 'right'; gap?: number; accent?: React.CSSProperties}> = ({
+  lines, x, y, end, align = 'center', gap = 1.35, accent,
 }) => {
   const t = useT();
   const leave = p(t, end - 0.28, end, inOut);
@@ -27,14 +27,14 @@ const Title: React.FC<{lines: Line[]; x: number; y: number; end: number; align?:
       textAlign: align, transform: `translate(${align === 'center' ? -50 : -100}%, -50%) translateY(${-30 * leave}px)`, opacity: 1 - leave}}>
       {lines.map((l) => (
         <div key={l.text} style={{fontSize: l.size, fontWeight: l.weight ?? 900, lineHeight: gap, color: l.gold ? C.gold : C.white,
-          textShadow: l.gold ? '0 0 38px rgba(245,197,24,.45), 0 4px 18px rgba(0,0,0,.5)' : '0 4px 18px rgba(0,0,0,.6)'}}>
+          textShadow: l.gold && accent ? 'none' : l.gold ? '0 0 38px rgba(245,197,24,.45), 0 4px 18px rgba(0,0,0,.5)' : '0 4px 18px rgba(0,0,0,.6)'}}>
           {l.text.split(' ').map((word, i) => {
             const k = p(t, l.at + i * 0.1, l.at + i * 0.1 + 0.45, out);
             return (
               <React.Fragment key={i}>
                 {i > 0 && ' '}
-                <span style={{display: 'inline-block', opacity: k, transform: `translateY(${(1 - k) * 46}px) scale(${0.92 + 0.08 * k})`,
-                  filter: k < 0.98 ? `blur(${(1 - k) * 10}px)` : undefined}}>{word}</span>
+                <span style={{...(l.gold ? accent : undefined), display: 'inline-block', opacity: k, transform: `translateY(${(1 - k) * 46}px) scale(${0.92 + 0.08 * k})`,
+                  filter: k < 0.98 ? `blur(${(1 - k) * 10}px)` : l.gold ? accent?.filter : undefined}}>{word}</span>
               </React.Fragment>
             );
           })}
