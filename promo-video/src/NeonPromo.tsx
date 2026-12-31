@@ -392,18 +392,18 @@ const Growth = () => {
 const NeonTitles = () => (
   <>
     <Shot name="Text 1" from={0.3} to={2.8}><Title accent={ACCENT} x={CX} y={890} end={2.8} lines={[
-      {text: 'تصميم التطبيقات', at: 0.4, size: 106}, {text: 'مو بس واجهات حلوة...', at: 1.1, size: 82, gold: true}]} /></Shot>
+      {text: 'عندك فكرة تطبيق', at: 0.4, size: 106}, {text: 'وبعدها بس براسك؟', at: 1.1, size: 90, gold: true}]} /></Shot>
     <Shot name="Text 2" from={3.2} to={5.8}><Title accent={ACCENT} x={CX} y={CY - 10} end={5.8} gap={1.3} lines={[
-      {text: 'التطبيق القوي', at: 3.4, size: 78}, {text: 'يكبّر مشروعك', at: 3.9, size: 84, gold: true}, {text: 'فعلاً!', at: 4.5, size: 112}]} /></Shot>
+      {text: 'هسه وقتها', at: 3.4, size: 78}, {text: 'تصير مشروع', at: 3.9, size: 84, gold: true}, {text: 'حقيقي!', at: 4.5, size: 112}]} /></Shot>
     <Shot name="Text 3" from={6.2} to={8.85}><Title accent={ACCENT} x={CX} y={375} end={8.85} lines={[
-      {text: 'الكل يركّز على الشكل،', at: 6.35, size: 88}, {text: 'وينسون الأهم...', at: 7.4, size: 114, gold: true}]} /></Shot>
-    <Shot name="Text 4" from={9.1} to={11.65}><Title accent={ACCENT} x={CX} y={360} end={11.65} lines={[{text: 'السر بالنتيجة:', at: 9.15, size: 128, gold: true}]} /></Shot>
+      {text: 'هواي تطبيقات حلوة،', at: 6.35, size: 88}, {text: 'بس محد يستخدمها...', at: 7.4, size: 100, gold: true}]} /></Shot>
+    <Shot name="Text 4" from={9.1} to={11.65}><Title accent={ACCENT} x={CX} y={360} end={11.65} lines={[{text: 'الفرق وين؟', at: 9.15, size: 128, gold: true}]} /></Shot>
     <Shot name="Text 5" from={12.1} to={14.85}><Title accent={ACCENT} x={CX} y={400} end={14.85} gap={1.3} lines={[
-      {text: 'أني أصمّم تطبيقك', at: 12.2, size: 104, gold: true}, {text: 'من أول فكرة', at: 12.9, size: 82}, {text: 'لحد ما ينزل بيد كل زبون', at: 13.5, size: 76}]} /></Shot>
+      {text: 'أني أصمّملك تطبيقك', at: 12.2, size: 98, gold: true}, {text: 'خطوة بخطوة،', at: 12.9, size: 82}, {text: 'لحد ما يصير جاهز', at: 13.5, size: 76}]} /></Shot>
     <Shot name="Text 6" from={15.2} to={17.5}><Title accent={ACCENT} x={CX} y={430} end={17.5} lines={[
-      {text: 'تطبيق مرتّب', at: 15.3, size: 136}, {text: 'يخلي العميل يرجعلك', at: 15.95, size: 94, gold: true}]} /></Shot>
+      {text: 'وزبونك يرتاح،', at: 15.3, size: 124}, {text: 'ويرجعلك كل مرة', at: 15.95, size: 94, gold: true}]} /></Shot>
     <Shot name="Text 7" from={18} to={21.5}><Title accent={ACCENT} x={CX} y={CY - 8} end={21.4} gap={1.32} lines={[
-      {text: 'جاهز نبدي؟', at: 18.1, size: 100, gold: true}, {text: 'دزّلي فكرتك', at: 18.6, size: 78}, {text: 'بالخاص هسه!', at: 18.85, size: 78}]} /></Shot>
+      {text: 'لا تأجّلها!', at: 18.1, size: 100, gold: true}, {text: 'دزّلي فكرتك', at: 18.6, size: 78}, {text: 'بالخاص هسه', at: 18.85, size: 78}]} /></Shot>
   </>
 );
 
