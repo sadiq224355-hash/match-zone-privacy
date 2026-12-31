@@ -1,0 +1,17 @@
+import {Composition} from 'remotion';
+import {Promo} from './Promo';
+
+const FPS = 60;
+
+export const Root = () => (
+  <Composition
+    id="Promo"
+    component={Promo}
+    width={1920}
+    height={1080}
+    fps={FPS}
+    durationInFrames={20 * FPS}
+    // Put a recording in public/voiceover.mp3 and set this to true to mix it in.
+    defaultProps={{voiceover: false}}
+  />
+);

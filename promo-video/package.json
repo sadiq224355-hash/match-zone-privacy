@@ -1,0 +1,19 @@
+{
+  "name": "promo-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "audio": "python3 scripts/make_audio.py",
+    "render": "remotion render Promo out/promo.mp4 --crf=17 --jpeg-quality=96 --color-space=bt709"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.553",
+    "@remotion/media": "4.0.553",
+    "@remotion/paths": "4.0.553",
+    "@types/react": "19.3.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.553",
+    "typescript": "5.9.3"
+  }
+}
