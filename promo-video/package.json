@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",
+    "@remotion/fonts": "4.0.553",
     "@remotion/media": "4.0.553",
     "@remotion/paths": "4.0.553",
     "@types/react": "19.3.4",

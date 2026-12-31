@@ -101,7 +101,7 @@ export const SceneReticle = () => {
 export const WhipLine = () => {
   const t = useT();
   return (
-    <Svg style={{opacity: 1 - p(t, 6.5, 7)}}>
+    <Svg style={{opacity: 1 - p(t, 6.15, 6.45)}}>
       <Defs />
       <GlowPath w={5} draw={p(t, 5.3, 6.25, inOut)}
         d="M1240 700 L1420 610 L1540 660 L1760 500 L1900 545 L2150 390 L2290 430 L2620 250 L2780 285 L3060 150" />
@@ -210,12 +210,12 @@ const Block: React.FC<{x: number; y: number; w: number; h: number; r?: number; c
 }) => <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: r, background: c, opacity: o, ...s}} />;
 
 const CardUi: React.FC<{i: number; t: number}> = ({i, t}) => {
-  const g = p(t, 9.6 + i * 0.5, 10.3 + i * 0.5, out);
+  const g = p(t, 10.6 - i * 0.5, 11.3 - i * 0.5, out);
   if (i === 0) return <>
     <Block x={30} y={32} w={320} h={190} r={20} c="linear-gradient(135deg,#2C7C61,#1b5543)" />
     <Block x={62} y={150} w={150 * g} h={14} c={C.white} o={0.9} /><Block x={62} y={176} w={96 * g} h={10} c={C.white} o={0.45} />
     <Block x={282} y={56} w={44} h={44} r={22} c={C.gold} />
-    {[0, 1, 2].map((j) => <Block key={j} x={30} y={250 + j * 60} w={320 * p(t, 9.65 + j * 0.1, 10.2 + j * 0.1, out)} h={42} r={14} c="#17493a" />)}
+    {[0, 1, 2].map((j) => <Block key={j} x={30} y={250 + j * 60} w={320 * p(t, 10.65 + j * 0.1, 11.2 + j * 0.1, out)} h={42} r={14} c="#17493a" />)}
     <Block x={44} y={264} w={14} h={14} r={7} c={C.gold} /><Block x={44} y={324} w={14} h={14} r={7} c={C.teal} /><Block x={44} y={384} w={14} h={14} r={7} c={C.teal} />
   </>;
   if (i === 1) return <>
@@ -240,12 +240,12 @@ const CardUi: React.FC<{i: number; t: number}> = ({i, t}) => {
 export const SceneCards = () => {
   const t = useT();
   const m = p(t, 11.55, 12, inOut);
-  const pg = 0.5 * p(t, 9.65, 10) + 0.5 * p(t, 10.15, 10.5);
+  const pg = 1 - 0.5 * p(t, 9.65, 10) - 0.5 * p(t, 10.15, 10.5);
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{perspective: 1800, perspectiveOrigin: `${PHONE.x}px ${PHONE.y}px`}}>
         {[0, 1, 2].map((i) => {
-          const at = 9.5 + i * 0.5;
+          const at = 10.5 - i * 0.5;
           const k = p(t, at - 0.32, at + 0.06, snap);
           const beat = 0.35 * hit(t, at, 0.5) + 0.25 * (hit(t, 11, 0.4) + hit(t, 11.5, 0.4));
           const mid = i === 1;
@@ -268,7 +268,7 @@ export const SceneCards = () => {
       <Svg style={{opacity: p(t, 9.2, 9.5) * (1 - p(t, 11.6, 11.9))}}>
         <Defs />
         <rect x={500} y={860} width={920} height={6} rx={3} fill={C.teal} opacity={0.55} />
-        {[0, 1, 2].map((i) => <circle key={i} cx={500 + i * 460} cy={863} r={7 + 7 * hit(t, 9.5 + i * 0.5)} fill={t >= 9.5 + i * 0.5 ? C.gold : C.teal} />)}
+        {[0, 1, 2].map((i) => <circle key={i} cx={500 + i * 460} cy={863} r={7 + 7 * hit(t, 10.5 - i * 0.5)} fill={t >= 10.5 - i * 0.5 ? C.gold : C.teal} />)}
         <ellipse cx={500 + 920 * pg} cy={863} rx={150} ry={34} fill="url(#glow-white)" opacity={0.5} />
         <rect x={420 + 920 * pg} y={858} width={160} height={10} rx={5} fill={C.white} />
       </Svg>

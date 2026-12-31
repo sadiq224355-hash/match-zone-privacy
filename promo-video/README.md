@@ -1,6 +1,6 @@
 # Promo video (Remotion)
 
-20 s, 1920x1080, 60 fps, no on-screen text. All picture and sound is generated from code.
+21.5 s, 1920x1080, 60 fps, Arabic titles (`src/Titles.tsx`; set `text: false` in `src/Root.tsx` for a clean version). All picture and sound is generated from code.
 
 ```bash
 npm install
@@ -20,4 +20,4 @@ npm run audio    # rebuild public/*.wav and grain.png (needs Python + numpy)
 | 9-12 | السر بالنتيجة: سرعة، سلاسة، وتجربة نظيفة. |
 | 12-15 | أني أصمّم تطبيقك من أول فكرة لحد ما ينزل بيد كل زبون. |
 | 15-18 | تطبيق مرتّب يخلي العميل يرجعلك. |
-| 18-20 | جاهز نبدي؟ دزّلي فكرتك بالخاص هسه! |
+| 18-21 | جاهز نبدي؟ دزّلي فكرتك بالخاص هسه! |

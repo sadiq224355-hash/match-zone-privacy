@@ -10,8 +10,8 @@ export const Root = () => (
     width={1920}
     height={1080}
     fps={FPS}
-    durationInFrames={20 * FPS}
+    durationInFrames={21.5 * FPS}
     // Put a recording in public/voiceover.mp3 and set this to true to mix it in.
-    defaultProps={{voiceover: false}}
+    defaultProps={{text: true, voiceover: false}}
   />
 );

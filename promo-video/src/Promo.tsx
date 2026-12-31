@@ -2,6 +2,7 @@ import {Audio} from '@remotion/media';
 import {AbsoluteFill, staticFile} from 'remotion';
 import {p, Shot, useT, whip} from './lib';
 import {SceneCards, SceneCurve, SceneDesk, SceneEnd, SceneGrowth, ScenePhone, SceneReticle, WhipLine} from './scenes';
+import {Titles} from './Titles';
 import {Background, Brackets, Dust, Finish} from './Stage';
 
 const DIRECTIONAL = 'directional-blur';
@@ -28,7 +29,7 @@ const glide = (t: number) => p(t, 14.72, 15.25, whip);
 
 const Voice: React.FC = () => <Audio src={staticFile('voiceover.mp3')} />;
 
-export const Promo: React.FC<{voiceover: boolean}> = ({voiceover}) => (
+export const Promo: React.FC<{text: boolean; voiceover: boolean}> = ({text, voiceover}) => (
   <AbsoluteFill>
     <Background />
     <Shot name="1 Curve and timeline" from={0} to={3.15}><SceneCurve /></Shot>
@@ -38,8 +39,9 @@ export const Promo: React.FC<{voiceover: boolean}> = ({voiceover}) => (
     <Shot name="4 Cards" from={8.75} to={12}><Slide x={(t) => 1 - slide(t)}><SceneCards /></Slide></Shot>
     <Shot name="5 Phone" from={12} to={15.3}><Slide y={(t) => glide(t)}><ScenePhone /></Slide></Shot>
     <Shot name="6 Growth" from={14.7} to={18.05}><Slide y={(t) => glide(t) - 1}><SceneGrowth /></Slide></Shot>
-    <Shot name="7 End lock" from={17.8} to={20}><SceneEnd /></Shot>
+    <Shot name="7 End lock" from={17.8} to={21.5}><SceneEnd /></Shot>
     <Dust />
+    {text && <Titles />}
     <Brackets />
     <Finish />
     <Audio src={staticFile('music.wav')} volume={voiceover ? 0.45 : 1} />

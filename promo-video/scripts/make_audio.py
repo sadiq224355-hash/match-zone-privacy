@@ -2,8 +2,8 @@
 import os, struct, wave, zlib
 import numpy as np
 
-SR, DUR = 48000, 20
-N = SR * DUR
+SR, DUR = 48000, 21.5
+N = int(SR * DUR)
 rng = np.random.default_rng(7)
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public')
 music, sfx = np.zeros((N, 2)), np.zeros((N, 2))
@@ -100,7 +100,7 @@ add(sfx, bell(880, 2.4), 3.02, .24, 0, .8); add(sfx, bell(1318.5, 2), 3.04, .1, 
 add(sfx, whoosh(.75, 700, 6500, .62), 5.55, 1.25, np.linspace(.9, -.9, int(.75*SR)), .25)
 add(sfx, boom(2.8, 38), 6.1, .62, 0, .4)
 add(sfx, whoosh(.5, 5500, 1200, .5), 8.75, .7, np.linspace(.7, -.7, int(.5*SR)), .15)
-for i in range(3): add(sfx, pop(480 + i * 110), 9.5 + i * .5, .42, (i - 1) * .55, .3); add(sfx, tick(3200), 9.5 + i * .5, .16, (i - 1) * .55)
+for i in range(3): add(sfx, pop(480 + i * 110), 9.5 + i * .5, .42, (1 - i) * .55, .3); add(sfx, tick(3200), 9.5 + i * .5, .16, (1 - i) * .55)
 add(sfx, whoosh(.5, 600, 3000, .8), 11.55, .5, 0, .2)
 t = tt(2.3); add(sfx, sweep(220 * 2 ** (t / 2.3 * 2)) * (t / 2.3) ** 1.5 * np.minimum((2.3 - t) / .05, 1), 12.3, .07, 0, .6)
 for k in (12.25, 12.4, 12.55, 12.8, 13, 13.12, 13.5, 13.6, 14):
@@ -121,7 +121,7 @@ def reverb(x, d=2.2):
 music += reverb(send_m) * .5; sfx += reverb(send_s) * .55
 
 T = np.arange(N) / SR
-fade = np.clip((20 - T) / .9, 0, 1) ** 1.3
+fade = np.clip((21.4 - T) / 1.4, 0, 1) ** 1.3
 music *= (np.clip(T / .8, 0, 1) * fade)[:, None]; sfx *= fade[:, None]
 g = .86 / np.abs(np.tanh((music + sfx) * 1.25)).max()
 for name, x in (('music', music), ('sfx', sfx)):

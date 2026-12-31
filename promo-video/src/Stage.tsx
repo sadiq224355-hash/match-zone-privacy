@@ -62,7 +62,7 @@ export const Finish = () => {
   return (
     <>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 75% 80% at 50% 50%, transparent 60%, rgba(1,8,6,.55) 100%)'}} />
-      <AbsoluteFill style={{background: C.edge, opacity: Math.max(1 - p(t, 0, 0.45), p(t, 19.1, 19.9))}} />
+      <AbsoluteFill style={{background: C.edge, opacity: Math.max(1 - p(t, 0, 0.45), p(t, 20.6, 21.4))}} />
       <Img src={staticFile('grain.png')} style={{position: 'absolute', maxWidth: 'none', width: 2432, height: 1536, opacity: 0.05,
         left: -Math.floor(random(`gx${f >> 1}`) * 500), top: -Math.floor(random(`gy${f >> 1}`) * 450)}} />
     </>
